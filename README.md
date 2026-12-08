@@ -1,5 +1,12 @@
 # CustomerLens – Customer Segmentation & RFM Analysis
 
+End-to-end customer analytics: synthetic e-commerce data → cleaning pipeline → PostgreSQL → SQL analytics →
+RFM segmentation (+ K-Means comparison) → interactive Streamlit dashboard with data-driven recommendations.
+
+> **Data is synthetic.** `src/data/generate.py` creates ~26k raw order lines for 1,200 customers (2023–2024) with a
+> fixed seed (`RANDOM_SEED=42`), so results are reproducible. Realistic defects are injected on purpose: guest orders,
+> duplicates, cancellations, zero/negative quantity and price, missing descriptions/amounts, mixed date formats, messy country text.
+
 ## Screenshots
 
 ![Executive Overview](docs/screenshots/01_executive_overview.png)
@@ -20,17 +27,21 @@
 |---|---|
 | ![Insights](docs/screenshots/05_customer_insights.png) | ![SQL](docs/screenshots/07_sql_analytics.png) |
 
-End-to-end customer analytics: synthetic e-commerce data → cleaning pipeline → PostgreSQL → SQL analytics →
-RFM segmentation (+ K-Means comparison) → interactive Streamlit dashboard with data-driven recommendations.
-
-> **Data is synthetic.** `src/data/generate.py` creates ~26k raw order lines for 1,200 customers (2023–2024) with a
-> fixed seed (`RANDOM_SEED=42`), so results are reproducible. Realistic defects are injected on purpose: guest orders,
-> duplicates, cancellations, zero/negative quantity and price, missing descriptions/amounts, mixed date formats, messy country text.
-
 ## Stack
 Python · Pandas/NumPy · PostgreSQL + SQLAlchemy · Plotly · Streamlit · scikit-learn · Pytest · Docker Compose
 
+## Key results (synthetic data)
+- Cleaned 26,042 raw rows → 22,690 valid order lines (5,677 orders, 1,166 customers, $463k revenue)
+- Champions are 27% of customers but generate 83% of revenue
+- Repeat purchase rate: 61%; average order value: $81.57
+- K-Means (k=3) agrees with RFM on broad value tiers, while RFM adds recency-based, actionable segments
+
 ## Quick start
+
+```bash
+git clone https://github.com/suryansh-singhal/CustomerLens.git
+cd CustomerLens
+```
 
 ### Option A – Docker (everything)
 ```bash
@@ -48,8 +59,8 @@ python -m scripts.run_sql_reports                       # (optional) run all sql
 streamlit run app.py                                    # → http://localhost:8501
 pytest                                                  # run tests
 ```
-No PostgreSQL? `python -m scripts.run_pipeline --skip-db` then `DATA_SOURCE=csv streamlit run app.py`
-(the dashboard falls back to CSVs automatically when `DATA_SOURCE=auto` and the DB is unreachable; the SQL page needs PostgreSQL).
+No PostgreSQL? Run `python -m scripts.run_pipeline --skip-db`, then start the app with
+`DATA_SOURCE=csv streamlit run app.py` (macOS/Linux) or `$env:DATA_SOURCE="csv"; streamlit run app.py` (Windows PowerShell).
 
 ## Project layout
 ```
