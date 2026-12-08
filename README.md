@@ -1,5 +1,7 @@
 # CustomerLens – Customer Segmentation & RFM Analysis
 
+[![CI](https://github.com/suryansh-singhal/CustomerLens/actions/workflows/ci.yml/badge.svg)](https://github.com/suryansh-singhal/CustomerLens/actions/workflows/ci.yml)
+
 End-to-end customer analytics: synthetic e-commerce data → cleaning pipeline → PostgreSQL → SQL analytics →
 RFM segmentation (+ K-Means comparison) → interactive Streamlit dashboard with data-driven recommendations.
 
